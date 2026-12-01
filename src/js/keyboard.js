@@ -5,10 +5,10 @@
  */
 
 import { openDialog } from './dialogs.js?v=5';
-import { ui, areas, getElement } from './state.js?v=3';
-import { undo, redo } from './history.js?v=5';
-import { openExport, saveOnShortcut } from './export-dialog.js?v=5';
-import { setNewMenuOpen, isNewMenuOpen } from './documents.js?v=5';
+import { ui, areas, getElement } from './state.js?v=4';
+import { undo, redo } from './history.js?v=6';
+import { openExport, saveOnShortcut } from './export-dialog.js?v=6';
+import { setNewMenuOpen, isNewMenuOpen } from './documents.js?v=6';
 
 /** The fields that take typed text. */
 const TYPING = 'textarea, select, [contenteditable], input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=button])';

@@ -5,14 +5,14 @@
  * Without a template syntax none of them is there.
  */
 
-import { state, areas, ui, getElement } from './state.js?v=3';
+import { state, areas, ui, getElement } from './state.js?v=4';
 import { TEMPLATE_SYNTAX } from './template-rows.js?v=1';
-import { getCodePosition } from './text-index.js?v=3';
-import { editCode } from './history.js?v=5';
-import { renderTableView } from './refresh.js?v=5';
-import { renderCode } from './code-view.js?v=5';
+import { getCodePosition } from './text-index.js?v=4';
+import { editCode } from './history.js?v=6';
+import { renderTableView } from './refresh.js?v=6';
+import { renderCode } from './code-view.js?v=6';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
-import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples, getShownViewRow } from './table-views.js?v=1';
+import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples, getShownViewRow } from './table-views.js?v=2';
 
 /** The box, once connected. */
 let placeholderBox = null;

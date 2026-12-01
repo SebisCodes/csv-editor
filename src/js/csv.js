@@ -33,6 +33,7 @@ const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
  * A reading problem found by readRecord().
  * @typedef {object} ParseProblem
  * @property {number} pos - the position in the text where it is.
+ * @property {number} end - where its marked part ends (the quote, or the text after a quote).
  * @property {string} kind - "error" or "warn".
  * @property {string} code - "unclosed", "after-quote" or "stray-quote".
  * @property {number} [row] - the record it is in (set by parseCsv()).
@@ -165,7 +166,7 @@ export function readRecord(text, start, sep, q, spans = false) {
             let value = '', segment = i;
             for (;;) {
                 const j = text.indexOf(q, i);
-                if (j < 0) { value += text.slice(segment); i = length; (problems ||= []).push({ pos: fieldStart, kind: 'error', code: 'unclosed' }); break; }
+                if (j < 0) { value += text.slice(segment); i = length; (problems ||= []).push({ pos: fieldStart, end: fieldStart + 1, kind: 'error', code: 'unclosed' }); break; }
                 if (text.charCodeAt(j + 1) === quoteCode) { value += text.slice(segment, j + 1); i = j + 2; segment = i; continue; }
                 value += text.slice(segment, j);
                 i = j + 1;
@@ -173,13 +174,13 @@ export function readRecord(text, start, sep, q, spans = false) {
             }
             let k = i;
             while (k < length) { const code = text.charCodeAt(k); if (code === separatorCode || code === LINE_FEED || code === CARRIAGE_RETURN) break; k++; }
-            if (k > i) { (problems ||= []).push({ pos: i, kind: 'warn', code: 'after-quote' }); value += text.slice(i, k); i = k; }
+            if (k > i) { (problems ||= []).push({ pos: i, end: k, kind: 'warn', code: 'after-quote' }); value += text.slice(i, k); i = k; }
             values.push(value);
         } else {
             let k = i;
             while (k < length) { const code = text.charCodeAt(k); if (code === separatorCode || code === LINE_FEED || code === CARRIAGE_RETURN) break; k++; }
             const value = text.slice(i, k);
-            if (q && value.includes(q)) (problems ||= []).push({ pos: i + value.indexOf(q), kind: 'warn', code: 'stray-quote' });
+            if (q && value.includes(q)) (problems ||= []).push({ pos: i + value.indexOf(q), end: i + value.indexOf(q) + 1, kind: 'warn', code: 'stray-quote' });
             values.push(value);
             i = k;
         }

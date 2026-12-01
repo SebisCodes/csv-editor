@@ -20,39 +20,39 @@
  *   6. offer the test hook window.csvEditor.
  */
 
-import { createI18n } from './i18n.js?v=26';
+import { createI18n } from './i18n.js?v=27';
 import { createWrap } from './wrap.js?v=5';
 import { createAiStatus } from './aistatus.js?v=9';
 import { createSync } from './sync.js?v=26';
 import './export-menu.js?v=6';
-import { startConvert } from './convert-to.js?v=15';
+import { startConvert } from './convert-to.js?v=16';
 import { START } from './samples.js?v=3';
 import { store } from './files.js?v=8';
 import { createAi } from './ai.js?v=9';
 import { createMcp } from './mcp.js?v=4';
-import { state, areas, ui, DEFAULT_FORMAT, showToast } from './state.js?v=3';
-import { updateTextIndex, getAreaPosition, getCodePosition } from './text-index.js?v=3';
-import { parseDocument } from './table-model.js?v=5';
-import { renderCode, showCodePosition, startCodeView } from './code-view.js?v=5';
-import { startProblems } from './problems.js?v=5';
-import { renderAll } from './refresh.js?v=5';
-import { setCode, addHistoryStep, undo, redo } from './history.js?v=5';
-import { getSettings, startStorageSync } from './storage.js?v=5';
-import { createTableView } from './table-view.js?v=5';
-import { renderInsert, startSidePanel } from './panel.js?v=5';
-import { setRowOrder } from './cleanup.js?v=5';
-import { showFileName, openDocument, createDocumentsDialog, startDocumentButtons } from './documents.js?v=5';
-import { startFileImport } from './file-import.js?v=5';
-import { startKeyboard } from './keyboard.js?v=5';
-import { showSplit, startLayout, startDialogs } from './layout.js?v=5';
-import { startExportDialog } from './export-dialog.js?v=5';
-import { receiveDocument, importExternalDocument } from './incoming.js?v=7';
-import { startTemplateControls, updateTemplateView } from './template-panel.js?v=2';
+import { state, areas, ui, DEFAULT_FORMAT, showToast } from './state.js?v=4';
+import { updateTextIndex, getAreaPosition, getCodePosition } from './text-index.js?v=4';
+import { parseDocument } from './table-model.js?v=6';
+import { renderCode, showCodePosition, startCodeView } from './code-view.js?v=6';
+import { startProblems } from './problems.js?v=6';
+import { renderAll } from './refresh.js?v=6';
+import { setCode, addHistoryStep, undo, redo } from './history.js?v=6';
+import { getSettings, startStorageSync } from './storage.js?v=6';
+import { createTableView } from './table-view.js?v=6';
+import { renderInsert, startSidePanel } from './panel.js?v=6';
+import { setRowOrder } from './cleanup.js?v=6';
+import { showFileName, openDocument, createDocumentsDialog, startDocumentButtons } from './documents.js?v=6';
+import { startFileImport } from './file-import.js?v=6';
+import { startKeyboard } from './keyboard.js?v=6';
+import { showSplit, startLayout, startDialogs } from './layout.js?v=6';
+import { startExportDialog } from './export-dialog.js?v=6';
+import { receiveDocument, importExternalDocument } from './incoming.js?v=8';
+import { startTemplateControls, updateTemplateView } from './template-panel.js?v=3';
 import { createTemplateExamples } from './template-examples.js?v=2';
-import { getViewMode, tableSource } from './table-views.js?v=1';
+import { getViewMode, tableSource } from './table-views.js?v=2';
 import {
     getPromptState, getProblemList, getRowRange, setAgentCell, addAgentRows, getFileList, openFileByName, createFile,
-} from './agent-api.js?v=5';
+} from './agent-api.js?v=6';
 
 const PREFIX = 'csveditor';
 
@@ -83,7 +83,7 @@ function startLanguageAndWrap() {
         skip: '',
     });
     areas.lineWrap = createWrap({
-        prefix: PREFIX, ta: ui.ta, layers: [ui.hl], button: document.getElementById('btn-wrap'),
+        prefix: PREFIX, ta: ui.ta, layers: [ui.hl, ui.markText], button: document.getElementById('btn-wrap'),
         onChange: () => { areas.lineWrap.update(state.ta); renderCode(); },
     });
 }

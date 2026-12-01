@@ -7,15 +7,16 @@
  * startCodeView() connects typing, scrolling, the cursor and the keys of the textarea.
  */
 
-import { findRecordIndex, readRecord } from './csv.js?v=4';
-import { highlight } from './highlight.js?v=2';
-import { state, areas, ui, NARROW_SCREEN } from './state.js?v=3';
-import { updateTextIndex, getAreaPosition, getCodePosition, getAreaLine } from './text-index.js?v=3';
-import { updateTableNow } from './refresh.js?v=5';
-import { renderPanel } from './panel.js?v=5';
-import { addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=5';
-import { saveDocument } from './storage.js?v=5';
-import { getShownViewRow } from './table-views.js?v=1';
+import { findRecordIndex, readRecord } from './csv.js?v=5';
+import { highlight } from './highlight.js?v=3';
+import { state, areas, ui, NARROW_SCREEN } from './state.js?v=4';
+import { updateTextIndex, getAreaPosition, getCodePosition, getAreaLine } from './text-index.js?v=4';
+import { updateTableNow } from './refresh.js?v=6';
+import { renderPanel } from './panel.js?v=6';
+import { addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=6';
+import { saveDocument } from './storage.js?v=6';
+import { getShownViewRow } from './table-views.js?v=2';
+import { buildMarksHtml } from './problem-marks.js?v=1';
 
 const LINE_HEIGHT = 20;
 const CODE_PADDING = 10;
@@ -58,8 +59,10 @@ export function renderCode() {
     const first = Math.max(0, lineWrap.getLineAt(Math.max(0, top - CODE_PADDING)) - EXTRA_LINES);
     const last = Math.min(lineCount - 1, lineWrap.getLineAt(top + height) + EXTRA_LINES);
     renderHighlight(first, last);
+    renderMarkText(first, last);
     const y = lineWrap.getLineTop(first) - top;
     ui.hl.style.transform = `translate(${-textarea.scrollLeft}px, ${y}px)`;
+    ui.markText.style.transform = ui.hl.style.transform;
     ui.gutter.textContent = lineWrap.getLineNumbers(first, last);
     ui.gutter.style.transform = `translateY(${y}px)`;
     ui.marks.innerHTML = getMarksHtml(first, last, top);
@@ -88,6 +91,26 @@ function renderHighlight(first, last) {
     const html = highlight(state.ta, start, to, state.sep, state.q, headerFirst);
     const lines = html.split('\n').slice(skip, skip + last - first + 1);
     ui.hl.innerHTML = lines.join('\n') + '\n';
+}
+
+/**
+ * Draws the wavy lines under the problems' exact ranges on the lines from first to last, in a
+ * layer whose transparent text is those lines of the code.
+ * @param {number} first - the first line, 0-based.
+ * @param {number} last - the last line.
+ * @returns {void}
+ */
+function renderMarkText(first, last) {
+    const lineCount = state.lines.length;
+    const from = state.lines[first], to = last + 1 < lineCount ? state.lines[last + 1] - 1 : state.ta.length;
+    const problems = [];
+    for (const problem of state.problems) {
+        const start = getAreaPosition(problem.pos);
+        const end = problem.end == null ? null : getAreaPosition(problem.end);
+        if (start > to || (end ?? start) < from) continue;
+        problems.push({ start: Math.max(0, start - from), end: end == null ? null : end - from, kind: problem.kind });
+    }
+    ui.markText.innerHTML = buildMarksHtml(state.ta.slice(from, to), problems, { lines: false });
 }
 
 /**

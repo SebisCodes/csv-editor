@@ -21,8 +21,10 @@ your documents stay there unless you send them somewhere yourself.
   fields).
 - Column info: kind (numbers, dates, text), filled, empty and different values, smallest,
   largest, sum, average, most frequent values.
-- Problems with their line: rows with a different number of fields, unclosed quotes, text
-  after a closing quote, empty and repeated header names.
+- Problems with their line and column, the exact place underlined in the code: rows with a
+  different number of fields (the fields beyond the header's count, or the end of a short
+  row), unclosed quotes, text after a closing quote, a quote inside an unquoted field, empty
+  and repeated header names.
 - Large files: the table and the code draw only what is in sight, so 100 000 rows stay
   usable.
 - Templates: contacts, product list, budget (semicolons), time sheet (tabs).

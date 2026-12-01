@@ -5,9 +5,9 @@
  * written value goes to the editor as one list of cells (one undo step).
  */
 
-import { getDataCount, getRecordOf, getValueAt } from './grid-view.js?v=3';
-import { renderGrid, moveEditField } from './grid-render.js?v=4';
-import { setActiveCell } from './grid-select.js?v=4';
+import { getDataCount, getRecordOf, getValueAt } from './grid-view.js?v=4';
+import { renderGrid, moveEditField } from './grid-render.js?v=5';
+import { setActiveCell } from './grid-select.js?v=5';
 
 /** The most lines the edit field grows to. */
 const MAX_FIELD_LINES = 8;

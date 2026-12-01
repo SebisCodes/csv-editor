@@ -12,22 +12,22 @@
  *   3. return the grid with its records led back to the template's.
  */
 
-import { getTextWithCells } from './csv-edit.js?v=3';
-import { escapeHtml } from './csv.js?v=4';
+import { getTextWithCells } from './csv-edit.js?v=4';
+import { escapeHtml } from './csv.js?v=5';
 import { getColumnLetter } from './values.js?v=3';
-import { startGrid } from './grid.js?v=8';
-import { state, areas, ui, getElement, getWriteFormat, translate, showToast } from './state.js?v=3';
-import { getAreaPosition } from './text-index.js?v=3';
-import { updateView, getFieldSpan, getFieldSpanAt } from './table-model.js?v=5';
-import { renderCode, showCodePosition } from './code-view.js?v=5';
-import { renderPanel } from './panel.js?v=5';
-import { updateTableNow } from './refresh.js?v=5';
-import { editCode } from './history.js?v=5';
-import { addRows, addColumn } from './edits.js?v=5';
-import { setRowOrder } from './cleanup.js?v=5';
+import { startGrid } from './grid.js?v=9';
+import { state, areas, ui, getElement, getWriteFormat, translate, showToast } from './state.js?v=4';
+import { getAreaPosition } from './text-index.js?v=4';
+import { updateView, getFieldSpan, getFieldSpanAt } from './table-model.js?v=6';
+import { renderCode, showCodePosition } from './code-view.js?v=6';
+import { renderPanel } from './panel.js?v=6';
+import { updateTableNow } from './refresh.js?v=6';
+import { editCode } from './history.js?v=6';
+import { addRows, addColumn } from './edits.js?v=6';
+import { setRowOrder } from './cleanup.js?v=6';
 import {
     tableSource, getTemplateRecordOf, getTemplateCellOf, getShownViewRow, getCellEditRefusal, getExampleCellOffset, getExampleTable, EXAMPLE_EDIT_MESSAGE,
-} from './table-views.js?v=1';
+} from './table-views.js?v=2';
 
 /** The filter waits this long after typing; longer for large tables. */
 const FILTER_DELAY = 60;

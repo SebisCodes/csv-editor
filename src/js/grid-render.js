@@ -3,11 +3,11 @@
  * the rows in sight are in the page, so 100 000 rows stay quick.
  */
 
-import { escapeHtml } from './csv.js?v=4';
+import { escapeHtml } from './csv.js?v=5';
 import { getColumnLetter } from './values.js?v=3';
 import {
     ROW_HEIGHT, HEAD_HEIGHT, NUMBER_WIDTH, getDataCount, getTableWidth, getRecordOf, getColumnWidth, getSelectionRange,
-} from './grid-view.js?v=3';
+} from './grid-view.js?v=4';
 
 /** Rows drawn above and below the ones in sight. */
 const EXTRA_ROWS = 3;

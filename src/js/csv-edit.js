@@ -4,7 +4,7 @@
  * field that does not change stays as it is, quoting and line endings included.
  */
 
-import { readRecord, formatField, formatRecord } from './csv.js?v=4';
+import { readRecord, formatField, formatRecord } from './csv.js?v=5';
 
 /**
  * A cell to set in the text.

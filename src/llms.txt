@@ -14,7 +14,7 @@
 - Editing in place: Enter, F2, typing or a double-click edits a cell; Enter / Tab keep, Escape cancels, Alt+Enter is a line break in the cell; arrows, Shift+arrows, Ctrl+A; Ctrl+C / Ctrl+X / Ctrl+V copy and paste ranges as TSV (as Excel, LibreOffice and Google Sheets use it); Delete empties cells. Typing into the empty row at the end adds a row. Every change is one undo step.
 - Rows and columns added, duplicated, deleted and moved; sort and filter for the view; sorting the data itself on request; clean up (spaces, empty rows, repeated rows, missing fields); convert the separator, line endings and quoting.
 - Column info: kind (numbers, dates, text), filled, empty and different values, smallest, largest, sum, average, most frequent values.
-- Problems listed with their line: rows with a different number of fields, unclosed quotes, text after a closing quote, empty and repeated header names.
+- Problems listed with their line and column, the exact place underlined in the code: rows with a different number of fields (the fields beyond the header's count, or the end of a short row), unclosed quotes, text after a closing quote, a quote inside an unquoted field, empty and repeated header names.
 - Large files: the table and the code view draw only what is in sight (100 000 rows stay usable).
 - Export: Excel workbook (.xlsx, numbers as numbers, text never as a formula), CSV with any separator and encoding, TSV, JSON (objects with headers, arrays without), Markdown table, HTML table. Protect CSV/TSV exports against formulas; plain signed numbers remain unchanged. Formula protection is on by default.
 - Templates: contacts, product list, budget (semicolons), time sheet (tabs).

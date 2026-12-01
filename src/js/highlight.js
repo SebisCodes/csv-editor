@@ -4,7 +4,7 @@
  * own class. Spans never hold a line break, so the result can be split into lines.
  */
 
-import { escapeHtml } from './csv.js?v=4';
+import { escapeHtml } from './csv.js?v=5';
 
 /** The number of field colors before they repeat. */
 const FIELD_COLORS = 6;

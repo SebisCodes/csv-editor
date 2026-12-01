@@ -5,9 +5,9 @@
  */
 
 import { openDialog } from './dialogs.js?v=5';
-import { state, areas, ui, getElement, getElements, getClamped } from './state.js?v=3';
-import { renderCode } from './code-view.js?v=5';
-import { saveDocument } from './storage.js?v=5';
+import { state, areas, ui, getElement, getElements, getClamped } from './state.js?v=4';
+import { renderCode } from './code-view.js?v=6';
+import { saveDocument } from './storage.js?v=6';
 
 const MIN_SPLIT = 0.12;
 const MAX_SPLIT = 0.85;

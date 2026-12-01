@@ -4,7 +4,7 @@
  * Every writer takes the header names (or null) and the rows as arrays of values.
  */
 
-import { formatRecord, escapeHtml } from './csv.js?v=4';
+import { formatRecord, escapeHtml } from './csv.js?v=5';
 import { isPlainNumber, parseNumber, getColumnLetter } from './values.js?v=3';
 import { createZip } from './zip.js?v=4';
 

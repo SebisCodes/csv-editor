@@ -40,6 +40,7 @@ const TOAST_TIME = 2800;
  * A problem listed above the code.
  * @typedef {object} Problem
  * @property {number} pos - the position in the text.
+ * @property {number} [end] - where its marked range ends; pos for a place between characters.
  * @property {string} kind - "error" or "warn".
  * @property {string} msg - the message.
  */
@@ -140,7 +141,7 @@ export function getElements(selector, root = document) {
 
 /** The elements the modules use. */
 export const ui = {
-    ta: getElement('#code'), hl: getElement('#hl'), marks: getElement('#marks'), gutter: getElement('#gutter'),
+    ta: getElement('#code'), hl: getElement('#hl'), marks: getElement('#marks'), markText: getElement('#mark-text'), gutter: getElement('#gutter'),
     status: getElement('#code-status'), error: getElement('#code-error'), grid: getElement('#grid'),
     format: getElement('#format-body'), column: getElement('#column-body'), insert: getElement('#insert-body'),
     work: getElement('#work'), toast: getElement('#toast'), filter: getElement('#filter'), filterCol: getElement('#filter-col'),

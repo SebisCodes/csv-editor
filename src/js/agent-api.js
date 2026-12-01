@@ -4,16 +4,16 @@
  * Rows are counted from 1 = the first data row; columns by number from 1 or by header name.
  */
 
-import { findRecordIndex, parseCsv, formatRecord, SEPARATOR_NAMES } from './csv.js?v=4';
-import { joinRecords } from './csv-edit.js?v=3';
+import { findRecordIndex, parseCsv, formatRecord, SEPARATOR_NAMES } from './csv.js?v=5';
+import { joinRecords } from './csv-edit.js?v=4';
 import { getColumnLetter } from './values.js?v=3';
 import { store } from './files.js?v=8';
-import { state, areas, getDataStart } from './state.js?v=3';
-import { getCodeLine } from './text-index.js?v=3';
-import { updateTableNow } from './refresh.js?v=5';
-import { editCode } from './history.js?v=5';
-import { writeCells } from './table-view.js?v=5';
-import { openDocument, createDocument, BLANK_CODE } from './documents.js?v=5';
+import { state, areas, getDataStart } from './state.js?v=4';
+import { getCodeLine } from './text-index.js?v=4';
+import { updateTableNow } from './refresh.js?v=6';
+import { editCode } from './history.js?v=6';
+import { writeCells } from './table-view.js?v=6';
+import { openDocument, createDocument, BLANK_CODE } from './documents.js?v=6';
 
 /** The prompt and get_document carry at most this many characters of the text. */
 const PROMPT_CAP = 60000;

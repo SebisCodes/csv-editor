@@ -5,13 +5,13 @@
  * startSidePanel() connects the tabs and their buttons.
  */
 
-import { escapeHtml } from './csv.js?v=4';
+import { escapeHtml } from './csv.js?v=5';
 import { getColumnInfo, getColumnLetter } from './values.js?v=3';
-import { state, areas, ui, getElements, getDataStart, translate } from './state.js?v=3';
-import { renderFormat, startFormatTab } from './panel-format.js?v=5';
-import { updateTableNow } from './refresh.js?v=5';
-import { addRows, copyRows, removeRows, moveRows, addColumn, removeColumns, moveColumn } from './edits.js?v=5';
-import { setRowOrder, removeCellSpaces, removeEmptyRows, removeRepeatedRows, expandShortRows } from './cleanup.js?v=5';
+import { state, areas, ui, getElements, getDataStart, translate } from './state.js?v=4';
+import { renderFormat, startFormatTab } from './panel-format.js?v=6';
+import { updateTableNow } from './refresh.js?v=6';
+import { addRows, copyRows, removeRows, moveRows, addColumn, removeColumns, moveColumn } from './edits.js?v=6';
+import { setRowOrder, removeCellSpaces, removeEmptyRows, removeRepeatedRows, expandShortRows } from './cleanup.js?v=6';
 
 const KIND_LABELS = { number: 'Numbers', date: 'Dates', text: 'Text', empty: 'Empty' };
 /** Values longer than this are cut in the list of frequent values. */

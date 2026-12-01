@@ -137,7 +137,8 @@ with sync_playwright() as pw:
     check_that(any('used twice' in p for p in probs) and any('no name' in p for p in probs), 'repeated and empty header names are reported')
     check_that(page.locator('#code-error li').count() >= 4, 'problems are listed above the code')
     page.locator('#code-error [data-prob]', has_text='2 fields').click()
-    check_that(page.evaluate('document.activeElement.id') == 'code' and page.evaluate('() => { const t = document.querySelector("#code"); return t.value.slice(t.selectionStart, t.selectionStart + 3); }') == '1,2', 'clicking a problem goes to its line')
+    check_that(page.evaluate('document.activeElement.id') == 'code' and page.evaluate('() => { const t = document.querySelector("#code"); return [t.value.slice(0, t.selectionStart).split("\\n").length, t.value.slice(t.selectionStart, t.selectionEnd)]; }') == [3, '2'],
+               'clicking a problem selects its place: the end of the short row')
 
     # --- Separator, quote, header ---
     set_code(page, 'Name;Price\nTea;3,50\nCoffee;4,20\n')

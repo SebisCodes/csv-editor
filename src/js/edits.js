@@ -3,11 +3,11 @@
  * from the raw text of the others (csv-edit.js), so their quoting and line endings stay.
  */
 
-import { formatField, formatRecord } from './csv.js?v=4';
-import { buildReorderedText, convertRecords } from './csv-edit.js?v=3';
-import { state, areas, ui, getDataStart, isViewFiltered, showToast } from './state.js?v=3';
-import { editCode } from './history.js?v=5';
-import { getShownViewRow } from './table-views.js?v=1';
+import { formatField, formatRecord } from './csv.js?v=5';
+import { buildReorderedText, convertRecords } from './csv-edit.js?v=4';
+import { state, areas, ui, getDataStart, isViewFiltered, showToast } from './state.js?v=4';
+import { editCode } from './history.js?v=6';
+import { getShownViewRow } from './table-views.js?v=2';
 
 /**
  * Returns the selected data records (the header row left out).

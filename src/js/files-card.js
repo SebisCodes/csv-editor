@@ -3,7 +3,7 @@
  * ago it changed and its size, and the buttons to rename, duplicate, download and delete it.
  */
 
-import { findSeparator, readRecord } from './csv.js?v=4';
+import { findSeparator, readRecord } from './csv.js?v=5';
 
 /** How much of a document's text the card reads for its picture. */
 const PREVIEW_TEXT_LENGTH = 4000;
