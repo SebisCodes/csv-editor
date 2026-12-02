@@ -7,7 +7,7 @@
  * 0 … w-1, and w, an empty column.
  */
 
-import { escapeHtml } from './csv.js?v=5';
+import { escapeHtml } from './csv.js?v=6';
 
 export const ROW_HEIGHT = 26;
 export const HEAD_HEIGHT = 30;

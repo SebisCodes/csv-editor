@@ -12,9 +12,9 @@
 
 import { state, areas, ui, getElement, showToast } from './state.js?v=4';
 import { updateTextIndex } from './text-index.js?v=4';
-import { parseDocument } from './table-model.js?v=6';
-import { renderAll } from './refresh.js?v=6';
-import { saveDocument, saveFormat } from './storage.js?v=6';
+import { parseDocument } from './table-model.js?v=7';
+import { renderAll } from './refresh.js?v=7';
+import { saveDocument, saveFormat } from './storage.js?v=7';
 
 /** Characters kept for undo in all. */
 const MAX_HISTORY_SIZE = 40e6;

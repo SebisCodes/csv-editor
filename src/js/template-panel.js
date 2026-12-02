@@ -8,11 +8,11 @@
 import { state, areas, ui, getElement } from './state.js?v=4';
 import { TEMPLATE_SYNTAX } from './template-rows.js?v=1';
 import { getCodePosition } from './text-index.js?v=4';
-import { editCode } from './history.js?v=6';
-import { renderTableView } from './refresh.js?v=6';
-import { renderCode } from './code-view.js?v=6';
+import { editCode } from './history.js?v=7';
+import { renderTableView } from './refresh.js?v=7';
+import { renderCode } from './code-view.js?v=7';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
-import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples, getShownViewRow } from './table-views.js?v=2';
+import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples, getShownViewRow } from './table-views.js?v=3';
 
 /** The box, once connected. */
 let placeholderBox = null;

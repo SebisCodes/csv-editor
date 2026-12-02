@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 const scriptFolder = process.argv[2];
 const cases = JSON.parse(readFileSync(process.argv[3], 'utf8'));
 const { findSeparator, parseCsv } = await loadModule('csv.js');
-const { highlight } = await loadModule('highlight.js');
+const { highlightCsv } = await loadModule('csv-highlight.js');
 const { formatJson } = await loadModule('export.js');
 const rowsModule = await loadModule('template-rows.js');
 const template = await loadModule('template-tags.js');
@@ -63,7 +63,7 @@ async function buildCaseResult(testCase) {
         controlRows: [...controlRows],
         blocks: blocks ? [...blocks] : null,
         problems: syntax ? template.checkTemplateSections(testCase.code, syntax) : [],
-        highlighted: highlight(shown, 0, shown.length, separator, '"', true),
+        highlighted: highlightCsv(shown, 0, shown.length, separator, '"', true),
         values: table.rows,
         json: formatJson(table.rows[0], table.rows.slice(1)),
         tags: syntax ? template.getTemplateTags(testCase.code, syntax).map(tag => testCase.code.slice(tag.start, tag.end)) : [],

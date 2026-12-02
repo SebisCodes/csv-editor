@@ -10,8 +10,10 @@
  *
  * Changes of the text (cells, records, columns) are made in csv-edit.js, the values of the
  * cells (numbers, dates, column kinds) are read in values.js, the colors of the code view are
- * made in highlight.js.
+ * made in csv-highlight.js.
  */
+
+export { escapeHtml } from './highlight-spans.js?v=1';
 
 /** The separators the editor detects and offers. */
 export const SEPARATORS = [',', ';', '\t', '|'];
@@ -27,7 +29,6 @@ const MAX_PARSE_PROBLEMS = 500;
 const QUOTE = '"';
 const LINE_FEED = 10;
 const CARRIAGE_RETURN = 13;
-const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
 /**
  * A reading problem found by readRecord().
@@ -66,15 +67,6 @@ const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
  * @property {string} q - the quote character.
  * @property {string} eol - the line ending of new records.
  */
-
-/**
- * Returns a text with the characters that HTML reads as markup written as entities.
- * @param {*} text - the text (turned into a string).
- * @returns {string} the escaped text.
- */
-export function escapeHtml(text) {
-    return String(text).replace(/[&<>"]/g, character => HTML_ENTITIES[character]);
-}
 
 /* ---------- Reading ---------- */
 

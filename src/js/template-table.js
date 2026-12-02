@@ -16,7 +16,7 @@
  * the map of the filled text. It works on strings only, so it runs in Node as well.
  */
 
-import { parseCsv, readRecord, findRecordIndex } from './csv.js?v=5';
+import { parseCsv, readRecord, findRecordIndex } from './csv.js?v=6';
 import { expandTemplate, getCodeOffsetByViewOffset, getCopiedCodeRange } from './template-expansion.js?v=2';
 
 /** The first private-use character a mark may use. */

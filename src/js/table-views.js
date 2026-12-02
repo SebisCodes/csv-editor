@@ -19,7 +19,7 @@
 import { state, areas } from './state.js?v=4';
 import { TEMPLATE_SYNTAX } from './template-rows.js?v=1';
 import { getTemplateTags } from './template-tags.js?v=2';
-import { buildExampleTable, getTemplateCell, getCodeOffsetOfCell, hasNewReadingError } from './template-table.js?v=2';
+import { buildExampleTable, getTemplateCell, getCodeOffsetOfCell, hasNewReadingError } from './template-table.js?v=3';
 
 /** The view that shows the template filled with the examples. */
 export const EXAMPLE_VIEW = 'example';

@@ -4,9 +4,9 @@
  * one value fills the whole selected range.
  */
 
-import { parseCsv } from './csv.js?v=5';
+import { parseCsv } from './csv.js?v=6';
 import { hasLink } from './ai-links.js?v=2';
-import { getDataCount, getRecordOf, getValueAt, getSelectionRange } from './grid-view.js?v=4';
+import { getDataCount, getRecordOf, getValueAt, getSelectionRange } from './grid-view.js?v=5';
 
 /**
  * Returns the cells of a range, made by a function.

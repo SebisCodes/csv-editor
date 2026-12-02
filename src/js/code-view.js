@@ -7,15 +7,15 @@
  * startCodeView() connects typing, scrolling, the cursor and the keys of the textarea.
  */
 
-import { findRecordIndex, readRecord } from './csv.js?v=5';
-import { highlight } from './highlight.js?v=3';
+import { findRecordIndex, readRecord } from './csv.js?v=6';
+import { highlightCsv } from './csv-highlight.js?v=1';
 import { state, areas, ui, NARROW_SCREEN } from './state.js?v=4';
 import { updateTextIndex, getAreaPosition, getCodePosition, getAreaLine } from './text-index.js?v=4';
-import { updateTableNow } from './refresh.js?v=6';
-import { renderPanel } from './panel.js?v=6';
-import { addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=6';
-import { saveDocument } from './storage.js?v=6';
-import { getShownViewRow } from './table-views.js?v=2';
+import { updateTableNow } from './refresh.js?v=7';
+import { renderPanel } from './panel.js?v=7';
+import { addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=7';
+import { saveDocument } from './storage.js?v=7';
+import { getShownViewRow } from './table-views.js?v=3';
 import { buildMarksHtml } from './problem-marks.js?v=1';
 
 const LINE_HEIGHT = 20;
@@ -88,7 +88,7 @@ function renderHighlight(first, last) {
     } else headerFirst = state.header && from === 0;
     if (from - start > MAX_RECORD_LOOKBACK) { start = from; headerFirst = false; }
     const skip = first - getAreaLine(start);
-    const html = highlight(state.ta, start, to, state.sep, state.q, headerFirst);
+    const html = highlightCsv(state.ta, start, to, state.sep, state.q, headerFirst);
     const lines = html.split('\n').slice(skip, skip + last - first + 1);
     ui.hl.innerHTML = lines.join('\n') + '\n';
 }

@@ -15,12 +15,12 @@
  *   4. return the API the editor uses.
  */
 
-import { createGridView, getSelectionRange, getDataCount, getRecordOf, getActiveRecord } from './grid-view.js?v=4';
-import { renderGrid, startGridRender } from './grid-render.js?v=5';
-import { setActiveCell, updateSelection } from './grid-select.js?v=5';
-import { connectEditField, stopEdit } from './grid-edit.js?v=5';
-import { connectPointer, connectKeys } from './grid-input.js?v=5';
-import { connectClipboard } from './grid-clipboard.js?v=4';
+import { createGridView, getSelectionRange, getDataCount, getRecordOf, getActiveRecord } from './grid-view.js?v=5';
+import { renderGrid, startGridRender } from './grid-render.js?v=6';
+import { setActiveCell, updateSelection } from './grid-select.js?v=6';
+import { connectEditField, stopEdit } from './grid-edit.js?v=6';
+import { connectPointer, connectKeys } from './grid-input.js?v=6';
+import { connectClipboard } from './grid-clipboard.js?v=5';
 
 /**
  * The active cell for the editor.

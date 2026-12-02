@@ -13,12 +13,12 @@
  *   7. find the problems.
  */
 
-import { parseCsv, readRecord, findSeparator, findLineEnding, findRecordIndex } from './csv.js?v=5';
+import { parseCsv, readRecord, findSeparator, findLineEnding, findRecordIndex } from './csv.js?v=6';
 import { getColumnInfo, getSortKey, getValueOrder, getColumnLetter } from './values.js?v=3';
 import { state, ui, getElement, getClamped } from './state.js?v=4';
-import { updateProblems } from './problems.js?v=6';
+import { updateProblems } from './problems.js?v=7';
 import { TEMPLATE_SYNTAX, findControlRows, getRecordBlocks } from './template-rows.js?v=1';
-import { tableSource, getExampleTable, setExampleOrder, updateExampleTable } from './table-views.js?v=2';
+import { tableSource, getExampleTable, setExampleOrder, updateExampleTable } from './table-views.js?v=3';
 
 /** How much of the start of the text the separator and line ending are found in. */
 const DETECTION_LENGTH = 65536;

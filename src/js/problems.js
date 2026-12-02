@@ -9,13 +9,13 @@
  * the code.
  */
 
-import { readRecord, escapeHtml } from './csv.js?v=5';
+import { readRecord, escapeHtml } from './csv.js?v=6';
 import { getColumnLetter } from './values.js?v=3';
 import { state, ui, NARROW_SCREEN, translate } from './state.js?v=4';
 import { getCodeLine, getAreaLine, getAreaPosition, getCodePosition } from './text-index.js?v=4';
 import { formatPlace, getProblemRange } from './problem-marks.js?v=1';
-import { showCodePosition, selectCellAtCursor } from './code-view.js?v=6';
-import { showPane } from './layout.js?v=6';
+import { showCodePosition, selectCellAtCursor } from './code-view.js?v=7';
+import { showPane } from './layout.js?v=7';
 import { checkTemplateSections } from './template-tags.js?v=2';
 import { TEMPLATE_SYNTAX } from './template-rows.js?v=1';
 

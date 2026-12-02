@@ -1,13 +1,13 @@
 /**
  * The layout of the work area: the splitter between code and table (dragged or moved with the
- * arrow keys, stored with the settings), the side panel (a column on the desktop, closed at the
- * start), the view tabs on narrow screens, and the closing of dialogs.
+ * arrow keys, stored with the settings), the view tabs on narrow screens, and the closing of
+ * dialogs. The side panel's column is side-panel.js.
  */
 
 import { openDialog } from './dialogs.js?v=5';
 import { state, areas, ui, getElement, getElements, getClamped } from './state.js?v=4';
-import { renderCode } from './code-view.js?v=6';
-import { saveDocument } from './storage.js?v=6';
+import { renderCode } from './code-view.js?v=7';
+import { saveDocument } from './storage.js?v=7';
 
 const MIN_SPLIT = 0.12;
 const MAX_SPLIT = 0.85;
@@ -36,7 +36,7 @@ export function showPane(pane) {
 }
 
 /**
- * Connects the splitter, the view tabs and the side panel's button.
+ * Connects the splitter and the view tabs.
  * @returns {void}
  */
 export function startLayout() {
@@ -44,18 +44,6 @@ export function startLayout() {
     splitter.addEventListener('pointerdown', event => startSplitDrag(splitter, event));
     splitter.addEventListener('keydown', moveSplitOnKey);
     getElements('[data-pane]').forEach(button => button.addEventListener('click', () => showPane(button.dataset.pane)));
-    showSidePanel(false);
-    getElement('#btn-panel').addEventListener('click', () => showSidePanel(ui.work.dataset.panel !== 'open'));
-}
-
-/**
- * Opens or closes the side panel's column.
- * @param {boolean} isOpen - true to open it.
- * @returns {void}
- */
-export function showSidePanel(isOpen) {
-    ui.work.dataset.panel = isOpen ? 'open' : 'closed';
-    getElement('#btn-panel').setAttribute('aria-expanded', String(isOpen));
 }
 
 /**

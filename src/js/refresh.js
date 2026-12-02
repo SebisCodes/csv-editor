@@ -6,13 +6,13 @@
  */
 
 import { state, areas } from './state.js?v=4';
-import { parseDocument, updateView } from './table-model.js?v=6';
-import { renderProblems } from './problems.js?v=6';
-import { renderCode, selectCellAtCursor } from './code-view.js?v=6';
-import { renderFilterColumns } from './table-view.js?v=6';
-import { renderPanel } from './panel.js?v=6';
-import { updateExampleTable } from './table-views.js?v=2';
-import { renderTemplateControls } from './template-panel.js?v=3';
+import { parseDocument, updateView } from './table-model.js?v=7';
+import { renderProblems } from './problems.js?v=7';
+import { renderCode, selectCellAtCursor } from './code-view.js?v=7';
+import { renderFilterColumns } from './table-view.js?v=7';
+import { renderPanel } from './panel.js?v=7';
+import { updateExampleTable } from './table-views.js?v=3';
+import { renderTemplateControls } from './template-panel.js?v=4';
 
 /**
  * Draws the code, the problems, the filter's column list, the table, the controls of template

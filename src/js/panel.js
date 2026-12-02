@@ -2,16 +2,16 @@
  * The side panel: the tabs Format (panel-format.js), Column (what the active column holds,
  * sorting the data by it) and Insert (rows, columns, cleaning up).
  *
- * startSidePanel() connects the tabs and their buttons.
+ * startPanelTabs() connects the tabs and their buttons.
  */
 
-import { escapeHtml } from './csv.js?v=5';
+import { escapeHtml } from './csv.js?v=6';
 import { getColumnInfo, getColumnLetter } from './values.js?v=3';
 import { state, areas, ui, getElements, getDataStart, translate } from './state.js?v=4';
-import { renderFormat, startFormatTab } from './panel-format.js?v=6';
-import { updateTableNow } from './refresh.js?v=6';
-import { addRows, copyRows, removeRows, moveRows, addColumn, removeColumns, moveColumn } from './edits.js?v=6';
-import { setRowOrder, removeCellSpaces, removeEmptyRows, removeRepeatedRows, expandShortRows } from './cleanup.js?v=6';
+import { renderFormat, startFormatTab } from './panel-format.js?v=7';
+import { updateTableNow } from './refresh.js?v=7';
+import { addRows, copyRows, removeRows, moveRows, addColumn, removeColumns, moveColumn } from './edits.js?v=7';
+import { setRowOrder, removeCellSpaces, removeEmptyRows, removeRepeatedRows, expandShortRows } from './cleanup.js?v=7';
 
 const KIND_LABELS = { number: 'Numbers', date: 'Dates', text: 'Text', empty: 'Empty' };
 /** Values longer than this are cut in the list of frequent values. */
@@ -110,7 +110,7 @@ export function renderInsert() {
  * Connects the tabs of the side panel and the buttons of the Format, Column and Insert tabs.
  * @returns {void}
  */
-export function startSidePanel() {
+export function startPanelTabs() {
     startFormatTab();
     ui.column.addEventListener('click', event => {
         const action = event.target.closest('[data-act]')?.dataset.act;

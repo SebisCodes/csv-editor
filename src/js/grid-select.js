@@ -6,8 +6,8 @@
 import {
     ROW_HEIGHT, HEAD_HEIGHT, NUMBER_WIDTH, getDataCount, getTableWidth, getTopRow, getColumnWidth, getClampedRow,
     getClampedColumn, getActiveRecord,
-} from './grid-view.js?v=4';
-import { renderGrid } from './grid-render.js?v=5';
+} from './grid-view.js?v=5';
+import { renderGrid } from './grid-render.js?v=6';
 
 /** Pixels kept between a cell scrolled into sight and the edge. */
 const SCROLL_MARGIN = 2;

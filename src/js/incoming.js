@@ -3,13 +3,13 @@
  * editor or a ?src= link (sync.js).
  */
 
-import { parseCsv, findSeparator, findLineEnding, formatRecord } from './csv.js?v=5';
-import { joinRecords } from './csv-edit.js?v=4';
+import { parseCsv, findSeparator, findLineEnding, formatRecord } from './csv.js?v=6';
+import { joinRecords } from './csv-edit.js?v=5';
 import { store } from './files.js?v=8';
-import { VIEWER } from './sync.js?v=26';
+import { VIEWER } from './sync.js?v=27';
 import { state, areas, ui, showToast } from './state.js?v=4';
-import { editCode } from './history.js?v=6';
-import { openDocument, createDocument } from './documents.js?v=6';
+import { editCode } from './history.js?v=7';
+import { openDocument, createDocument } from './documents.js?v=7';
 
 /** How much of the start of the text the separator is found in. */
 const DETECTION_LENGTH = 65536;
