@@ -20,12 +20,12 @@
  *   6. offer the test hook window.csvEditor.
  */
 
-import { createI18n } from './i18n.js?v=28';
+import { createI18n } from './i18n.js?v=29';
 import { createWrap } from './wrap.js?v=5';
 import { createAiStatus } from './aistatus.js?v=9';
 import { createSync } from './sync.js?v=27';
 import './export-menu.js?v=6';
-import { startConvert } from './convert-to.js?v=17';
+import { startConvert } from './convert-to.js?v=18';
 import { START } from './samples.js?v=3';
 import { store } from './files.js?v=8';
 import { createAi } from './ai.js?v=9';
